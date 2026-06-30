@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — LUMIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --bg-dash: #f3f4f6;
+      --sidebar-bg: #ffffff;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --gold: #c9a84c;
+      --gold-dark: #b5943b;
+      --gold-light: #fdfaf2;
+      --accent-brown: #8b5a2b;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dash);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Layout Wrapper */
+    .dashboard-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Styles */
+    .sidebar {
+      width: 260px;
+      background-color: var(--sidebar-bg);
+      border-right: 1px solid rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem 1.5rem;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 100;
+      transition: var(--transition);
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      margin-bottom: 3rem;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--gold);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .sidebar-menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .menu-item i {
+      font-size: 1.1rem;
+      width: 20px;
+      text-align: center;
+    }
+
+    .menu-item:hover {
+      background-color: rgba(201,168,76,0.05);
+      color: var(--gold);
+    }
+
+    .menu-item.active {
+      background-color: var(--gold-light);
+      color: var(--gold-dark);
+      font-weight: 600;
+      border-left: 4px solid var(--gold);
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid rgba(0,0,0,0.06);
+      padding-top: 1.5rem;
+      margin-top: auto;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      margin-left: 260px;
+      padding: 2rem 3rem;
+      transition: var(--transition);
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      gap: 1rem;
+    }
+
+    .top-bar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .top-bar-center {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 99px;
+      padding: 0.25rem 0.5rem;
+    }
+
+    .top-btn {
+      border: none;
+      background: transparent;
+      padding: 0.4rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 99px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .top-btn.active {
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      color: var(--text-main);
+    }
+
+    .search-input-wrap {
+      display: flex;
+      align-items: center;
+      background: #f3f4f6;
+      border-radius: 99px;
+      padding: 0.35rem 0.85rem;
+      gap: 0.5rem;
+    }
+
+    .search-input-wrap input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.82rem;
+      width: 140px;
+      color: var(--text-main);
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .cart-btn {
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 99px;
+      padding: 0.5rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .cart-btn .cart-badge {
+      background: var(--text-main);
+      color: #ffffff;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+    }
+
+    .profile-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .profile-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Grid Cards */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr 300px;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .metrics-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .metric-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      border: 1px solid rgba(0,0,0,0.05);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+    }
+
+    .metric-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .metric-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    /* Central Chart Card */
+    .chart-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(0,0,0,0.05);
+      padding: 2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .chart-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .chart-filters {
+      display: flex;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .chart-filter-btn {
+      cursor: pointer;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      transition: var(--transition);
+    }
+
+    .chart-filter-btn.active {
+      color: var(--gold-dark);
+      background: var(--gold-light);
+      font-weight: 600;
+    }
+
+    /* Simulated Bar Chart */
+    .bar-chart-visual {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      height: 180px;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      padding-bottom: 0.5rem;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      gap: 0.5rem;
+    }
+
+    .bar-fill {
+      width: 12px;
+      background: var(--gold);
+      border-radius: 99px 99px 0 0;
+      transition: height 1s ease-out;
+    }
+
+    .bar-col:nth-child(even) .bar-fill {
+      background: var(--accent-brown);
+    }
+
+    .bar-label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    /* Sub Split Section */
+    .chart-sub-split {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 1.5rem;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      padding-top: 1.5rem;
+    }
+
+    .donut-visual-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .donut-chart {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--gold) 0% 35%, 
+        var(--accent-brown) 35% 65%, 
+        #f3f4f6 65% 100%
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .donut-inner {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    .donut-legend {
+      font-size: 0.72rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* Frequently Ordered list */
+    .freq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+    }
+
+    .freq-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .freq-name {
+      color: var(--text-main);
+      width: 70px;
+    }
+
+    .freq-bar-wrap {
+      flex: 1;
+      height: 6px;
+      background: #f3f4f6;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .freq-bar-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 99px;
+    }
+
+    .freq-pct {
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: right;
+      width: 30px;
+    }
+
+    /* Vendors Column */
+    .vendors-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(0,0,0,0.05);
+      padding: 2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .vendor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .vendor-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .vendor-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .vendor-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #e5e7eb;
+      object-fit: cover;
+    }
+
+    .vendor-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .vendor-action-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .vendor-action-btn:hover {
+      background: var(--gold-light);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* Hot Deals Row */
+    .deals-section {
+      margin-top: 1.5rem;
+    }
+
+    .deals-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .deal-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(0,0,0,0.05);
+      padding: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      height: 220px;
+    }
+
+    .deal-img-wrap {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #f3f4f6;
+    }
+
+    .deal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .deal-badge {
+      font-size: 0.72rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .deal-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+
+    .deal-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .deal-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Global viewport lock for dashboard viewports */
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    /* Mobile Responsive Adjustments */
+    @media (max-width: 1200px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+      .metrics-col {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .metrics-col > div {
+        flex: 1;
+        min-width: 180px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-content {
+        margin-left: 0;
+        padding: 1.25rem;
+        max-width: 100%;
+        width: 100%;
+        overflow-x: hidden;
+      }
+      .top-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      .top-bar-center {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .search-input-wrap {
+        flex: 1;
+      }
+      .search-input-wrap input {
+        width: 100%;
+      }
+      .top-bar-right {
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 0.5rem;
+      }
+      .deal-card {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+      .deal-img-wrap {
+        height: 180px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .chart-sub-split {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .top-bar-right {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      .top-bar-right > * {
+        width: 100%;
+      }
+      .cart-btn {
+        justify-content: center;
+      }
+    }
+
+    /* Hamburger menu toggle button for mobile dashboard */
+    .mobile-nav-toggle {
+      display: none;
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.1);
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      .mobile-nav-toggle {
+        display: flex;
+      }
+    }
+
+    /* ── Dashboard Hover Effects ──────────── */
+    .metric-card {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+      cursor: default;
+    }
+    .metric-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+    }
+
+    .chart-card {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    }
+    .chart-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+    }
+
+    .vendors-card {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    }
+    .vendors-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+    }
+
+    .deal-card {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    }
+    .deal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+    }
+    .deal-card:hover .deal-img-wrap img {
+      transform: scale(1.06);
+    }
+    .deal-img-wrap img {
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .vendor-item {
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      transition: background 0.25s ease;
+      cursor: default;
+    }
+    .vendor-item:hover {
+      background: rgba(201,168,76,0.06);
+    }
+
+    .chart-filter-btn:hover:not(.active) {
+      color: var(--gold-dark);
+      background: rgba(201,168,76,0.06);
+    }
+
+    .freq-item {
+      padding: 0.3rem 0.5rem;
+      border-radius: var(--radius-sm);
+      transition: background 0.25s ease;
+      cursor: default;
+    }
+    .freq-item:hover {
+      background: rgba(201,168,76,0.06);
+    }
+
+    .legend-item {
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--radius-sm);
+      transition: background 0.25s ease;
+      cursor: default;
+    }
+    .legend-item:hover {
+      background: rgba(201,168,76,0.06);
+    }
+
+    .bar-col {
+      cursor: pointer;
+    }
+    .bar-col:hover .bar-fill {
+      transform: scaleX(1.4);
+      opacity: 0.8;
+    }
+    .bar-fill {
+      transition: height 1s ease-out, transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .top-btn:hover:not(.active) {
+      background: rgba(201,168,76,0.06);
+      color: var(--gold-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-inner">
+      <div class="loader-icon"><i class="fas fa-couch"></i></div>
+      <div class="loader-logo">
+        <img src="logo_saffron_white.webp" alt="STACKLY" class="loader-logo-img" />
+      </div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Layout Container -->
+  <div class="dashboard-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <a href="index.html" class="sidebar-logo" style="display: flex; align-items: center; justify-content: flex-start; background: #1a1a1a; padding: 0.85rem 1rem; border-radius: var(--radius-md); margin-bottom: 3rem; text-decoration: none;">
+          <img src="logo_saffron_white.webp" alt="STACKLY" style="height: 36px; width: auto; object-fit: contain;" />
+        </a>
+        <nav>
+          <ul class="sidebar-menu">
+            <li><a href="#" class="menu-item active"><i class="fas fa-th-large"></i> Dashboard</a></li>
+            <li><a href="#" class="menu-item"><i class="fas fa-chair"></i> Products</a></li>
+            <li><a href="#" class="menu-item"><i class="fas fa-users"></i> Customers</a></li>
+            <li><a href="#" class="menu-item"><i class="fas fa-shopping-cart"></i> New Orders</a></li>
+            <li><a href="#" class="menu-item"><i class="fas fa-chart-bar"></i> Reports</a></li>
+            <li><a href="#" class="menu-item"><i class="fas fa-cog"></i> Setting</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <a href="#" id="logoutLink" class="menu-item" style="color: #dc3545;"><i class="fas fa-sign-out-alt"></i> Log Out</a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="mobile-nav-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+          <h1 class="top-bar-title" id="dashTitle">Dashboard</h1>
+        </div>
+        
+        <div class="top-bar-right">
+          <div class="profile-btn">
+            <div class="profile-avatar" id="avatarInitial">U</div>
+            <div>
+              <div style="font-size: 0.85rem; font-weight: 600;" id="userProfileName">My Profile</div>
+              <div style="font-size: 0.72rem; color: var(--text-muted); font-weight: 400;" id="userProfileEmail">user@example.com</div>
+              <span style="font-size: 0.65rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; padding: 1px 6px; border-radius: 4px; background: var(--gold); color: var(--dark);" id="userProfileRole"></span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== DASHBOARD PANEL ===== -->
+      <div id="panel-dashboard" class="tab-panel">
+        <!-- Main Panel Grid Layout -->
+        <div class="dashboard-grid">
+          
+          <!-- Metrics Column (Wallet, Expenses, Purchases, Delivery) -->
+          <div class="metrics-col">
+            <div class="metric-card">
+              <div class="metric-title" id="metric1Label">My Wallet</div>
+              <h2 class="metric-value" id="metric1Value">$18,230</h2>
+            </div>
+            <div class="metric-card">
+              <div class="metric-title" id="metric2Label">Expenses</div>
+              <h2 class="metric-value" id="metric2Value">$9,553</h2>
+            </div>
+            <div class="metric-card">
+              <div class="metric-title" id="metric3Label">Purchases</div>
+              <h2 class="metric-value" id="metric3Value">25</h2>
+            </div>
+            <div class="metric-card">
+              <div class="metric-title" id="metric4Label">Pending Delivery</div>
+              <h2 class="metric-value" id="metric4Value">1</h2>
+            </div>
+          </div>
+
+          <!-- Central Analytics Chart Card -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <h2 class="chart-title" id="chartTitle">Total Expenses</h2>
+              <div class="chart-filters">
+                <span class="chart-filter-btn">Post 60 Days</span>
+                <span class="chart-filter-btn">Post 30 Days</span>
+                <span class="chart-filter-btn active">Last Week</span>
+                <span class="chart-filter-btn">7 Days</span>
+              </div>
+            </div>
+
+            <!-- Stylized Bar Graph -->
+            <div class="bar-chart-visual">
+              <div class="bar-col"><div class="bar-fill" style="height: 120px;"></div><span class="bar-label">Jan</span></div>
+              <div class="bar-col"><div class="bar-fill" style="height: 80px;"></div><span class="bar-label">Feb</span></div>
+              <div class="bar-col"><div class="bar-fill" style="height: 140px;"></div><span class="bar-label">Mar</span></div>
+              <div class="bar-col"><div class="bar-fill" style="height: 110px;"></div><span class="bar-label">Apr</span></div>
+              <div class="bar-col"><div class="bar-fill" style="height: 70px;"></div><span class="bar-label">May</span></div>
+              <div class="bar-col"><div class="bar-fill" style="height: 160px;"></div><span class="bar-label">Jun</span></div>
+              <div class="bar-col"><div class="bar-fill" style="height: 90px;"></div><span class="bar-label">Jul</span></div>
+              <div class="bar-col"><div class="bar-fill" style="height: 130px;"></div><span class="bar-label">Aug</span></div>
+              <div class="bar-col"><div class="bar-fill" style="height: 150px;"></div><span class="bar-label">Sep</span></div>
+            </div>
+
+            <!-- Donut + Progress lists Sub-split -->
+            <div class="chart-sub-split">
+              <!-- Donut section -->
+              <div>
+                <h4 id="purchaseOverviewTitle" style="font-size: 0.82rem; font-weight: 600; margin-bottom: 0.75rem;">Purchase Overview</h4>
+                <div class="donut-visual-wrap">
+                  <div class="donut-chart"><div class="donut-inner"></div></div>
+                  <ul class="donut-legend">
+                    <li class="legend-item"><span class="legend-dot" style="background: var(--gold);"></span> Shelving</li>
+                    <li class="legend-item"><span class="legend-dot" style="background: var(--accent-brown);"></span> Sofa</li>
+                    <li class="legend-item"><span class="legend-dot" style="background: #f3f4f6;"></span> Bed Frame</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Frequently ordered progress list -->
+              <div>
+                <h4 id="freqOrderedTitle" style="font-size: 0.82rem; font-weight: 600; margin-bottom: 0.75rem;">Frequently Ordered</h4>
+                <div class="freq-list">
+                  <div class="freq-item">
+                    <span class="freq-name">Cushion Set</span>
+                    <div class="freq-bar-wrap"><div class="freq-bar-fill" style="width: 78%;"></div></div>
+                    <span class="freq-pct">78%</span>
+                  </div>
+                  <div class="freq-item">
+                    <span class="freq-name">Cabinet</span>
+                    <div class="freq-bar-wrap"><div class="freq-bar-fill" style="width: 68%; background: var(--accent-brown);"></div></div>
+                    <span class="freq-pct">68%</span>
+                  </div>
+                  <div class="freq-item">
+                    <span class="freq-name">Sofa</span>
+                    <div class="freq-bar-wrap"><div class="freq-bar-fill" style="width: 55%;"></div></div>
+                    <span class="freq-pct">55%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Vendor Card Column -->
+          <div class="vendors-card">
+            <h2 class="chart-title" id="vendorsTitle">Top Vendors</h2>
+            <div class="vendor-list">
+              <!-- Vendor 1 -->
+              <div class="vendor-item">
+                <div class="vendor-profile">
+                  <div class="vendor-avatar" style="background: #e2d9c2; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:bold; color:var(--text-main);">KM</div>
+                  <span class="vendor-name">Kathryn Murphy</span>
+                </div>
+                <div class="vendor-action-btn"><i class="fas fa-play"></i></div>
+              </div>
+              <!-- Vendor 2 -->
+              <div class="vendor-item">
+                <div class="vendor-profile">
+                  <div class="vendor-avatar" style="background: #ebd2ad; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:bold; color:var(--text-main);">JW</div>
+                  <span class="vendor-name">Jenny Wilson</span>
+                </div>
+                <div class="vendor-action-btn"><i class="fas fa-play"></i></div>
+              </div>
+              <!-- Vendor 3 -->
+              <div class="vendor-item">
+                <div class="vendor-profile">
+                  <div class="vendor-avatar" style="background: #cbd3e1; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:bold; color:var(--text-main);">DR</div>
+                  <span class="vendor-name">Dianne Russell</span>
+                </div>
+                <div class="vendor-action-btn"><i class="fas fa-play"></i></div>
+              </div>
+              <!-- Vendor 4 -->
+              <div class="vendor-item">
+                <div class="vendor-profile">
+                  <div class="vendor-avatar" style="background: #ebdcc9; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:bold; color:var(--text-main);">KW</div>
+                  <span class="vendor-name">Kristin Watson</span>
+                </div>
+                <div class="vendor-action-btn"><i class="fas fa-play"></i></div>
+              </div>
+              <!-- Vendor 5 -->
+              <div class="vendor-item">
+                <div class="vendor-profile">
+                  <div class="vendor-avatar" style="background: #d4e0ce; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:bold; color:var(--text-main);">KL</div>
+                  <span class="vendor-name">Kristin Wilson</span>
+                </div>
+                <div class="vendor-action-btn"><i class="fas fa-play"></i></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Hot Deals Section at Bottom -->
+        <section class="deals-section">
+          <h2 class="deals-title" id="dealsTitle">Hot Deals</h2>
+          <div class="row g-4">
+            <!-- Deal 1 -->
+            <div class="col-lg-6">
+              <div class="deal-card">
+                <div class="deal-img-wrap">
+                  <picture>
+                    <source srcset="assets/images/photo-1598300042247-d088f8ab3a91.webp" type="image/webp" />
+                    <img src="assets/images/photo-1598300042247-d088f8ab3a91.webp" alt="Van Acc Sofa" loading="lazy" />
+                  </picture>
+                </div>
+                <div>
+                  <span class="deal-badge">Special Offer</span>
+                  <h3 class="deal-name">Van Acc</h3>
+                  <p class="deal-sub">89 inch Lounge Chair</p>
+                  <div class="deal-price">$298.00</div>
+                </div>
+              </div>
+            </div>
+            <!-- Deal 2 -->
+            <div class="col-lg-6">
+              <div class="deal-card">
+                <div class="deal-img-wrap">
+                  <picture>
+                    <source srcset="assets/images/photo-1540518614846-7eded433c457.webp" type="image/webp" />
+                    <img src="assets/images/photo-1540518614846-7eded433c457.webp" alt="Modern Velvet Sectional Sofa" loading="lazy" />
+                  </picture>
+                </div>
+                <div>
+                  <span class="deal-badge">Limited Product</span>
+                  <h3 class="deal-name">Velvet Sectional</h3>
+                  <p class="deal-sub">Modern Sectional Sofa</p>
+                  <div class="deal-price">$320.00</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== PRODUCTS PANEL ===== -->
+      <div id="panel-products" class="tab-panel d-none">
+        <div class="dash-card">
+          <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+            <h3 class="dash-title" style="margin:0; border:none; padding:0;"><i class="fas fa-chair me-2" style="color: var(--gold);"></i> Products Inventory</h3>
+            <button class="btn btn-outline-dark btn-sm"><i class="fas fa-plus me-1"></i> Add New Product</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr style="border-bottom: 2px solid rgba(0,0,0,0.06); font-size: 0.85rem; color: var(--text-muted);">
+                  <th>Thumbnail</th>
+                  <th>Model Name</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock Status</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><img src="assets/images/photo-1555041469-a586c61ea9bc.webp" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;" /></td>
+                  <td><strong>Milano Sectional Sofa</strong></td>
+                  <td>Living Room</td>
+                  <td>$3,450.00</td>
+                  <td><span class="badge bg-success">In Stock (12)</span></td>
+                  <td class="text-end">
+                    <button class="btn btn-outline-dark btn-sm me-1"><i class="fas fa-edit"></i></button>
+                    <button class="btn btn-outline-danger btn-sm"><i class="fas fa-trash"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><img src="assets/images/photo-1567538096630-e0c55bd6374c.webp" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;" /></td>
+                  <td><strong>Arc Lounge Chair</strong></td>
+                  <td>Chairs</td>
+                  <td>$1,290.00</td>
+                  <td><span class="badge bg-success">In Stock (8)</span></td>
+                  <td class="text-end">
+                    <button class="btn btn-outline-dark btn-sm me-1"><i class="fas fa-edit"></i></button>
+                    <button class="btn btn-outline-danger btn-sm"><i class="fas fa-trash"></i></button>
+                  </td>
+                </tr>
+                <tr>
+                  <td><img src="assets/images/photo-1616594039964-ae9021a400a0.webp" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;" /></td>
+                  <td><strong>Serene Bed Frame</strong></td>
+                  <td>Bedroom</td>
+                  <td>$4,750.00</td>
+                  <td><span class="badge bg-warning text-dark">Low Stock (4)</span></td>
+                  <td class="text-end">
+                    <button class="btn btn-outline-dark btn-sm me-1"><i class="fas fa-edit"></i></button>
+                    <button class="btn btn-outline-danger btn-sm"><i class="fas fa-trash"></i></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== CUSTOMERS PANEL ===== -->
+      <div id="panel-customers" class="tab-panel d-none">
+        <div class="dash-card">
+          <div class="mb-4 pb-2 border-bottom">
+            <h3 class="dash-title" style="margin:0; border:none; padding:0;"><i class="fas fa-users me-2" style="color: var(--gold);"></i> Registered Clients</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr style="border-bottom: 2px solid rgba(0,0,0,0.06); font-size: 0.85rem; color: var(--text-muted);">
+                  <th>Client Name</th>
+                  <th>Email Address</th>
+                  <th>Join Date</th>
+                  <th>Total Spent</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Kathryn Murphy</strong></td>
+                  <td>kathryn.m@example.com</td>
+                  <td>Jan 12, 2025</td>
+                  <td>$12,450.00</td>
+                  <td><span class="badge bg-success">Active</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Jenny Wilson</strong></td>
+                  <td>jenny.w@example.com</td>
+                  <td>Feb 18, 2025</td>
+                  <td>$9,553.00</td>
+                  <td><span class="badge bg-success">Active</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Dianne Russell</strong></td>
+                  <td>dianne.r@example.com</td>
+                  <td>Mar 04, 2025</td>
+                  <td>$4,120.00</td>
+                  <td><span class="badge bg-success">Active</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== NEW ORDERS PANEL ===== -->
+      <div id="panel-orders" class="tab-panel d-none">
+        <div class="dash-card">
+          <div class="mb-4 pb-2 border-bottom">
+            <h3 class="dash-title" style="margin:0; border:none; padding:0;"><i class="fas fa-shopping-cart me-2" style="color: var(--gold);"></i> Order Fulfillment Center</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead>
+                <tr style="border-bottom: 2px solid rgba(0,0,0,0.06); font-size: 0.85rem; color: var(--text-muted);">
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Item</th>
+                  <th>Amount</th>
+                  <th>Fulfillment</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>#LM-84920</strong></td>
+                  <td>Kathryn Murphy</td>
+                  <td>Milano Sectional Sofa</td>
+                  <td>$3,450.00</td>
+                  <td><span class="status-badge status-processing">Processing</span></td>
+                </tr>
+                <tr>
+                  <td><strong>#LM-84711</strong></td>
+                  <td>Jenny Wilson</td>
+                  <td>Arc Lounge Chair</td>
+                  <td>$1,290.00</td>
+                  <td><span class="status-badge status-delivered">Delivered</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== REPORTS PANEL ===== -->
+      <div id="panel-reports" class="tab-panel d-none">
+        <div class="dash-card">
+          <div class="mb-4 pb-2 border-bottom">
+            <h3 class="dash-title" style="margin:0; border:none; padding:0;"><i class="fas fa-chart-bar me-2" style="color: var(--gold);"></i> Sales & Visitor Metrics Reports</h3>
+          </div>
+          <div class="row g-4 mb-4">
+            <div class="col-md-6">
+              <div style="background: var(--gold-light); border: 1px solid rgba(201,168,76,0.2); padding: 1.5rem; border-radius: var(--radius-md);">
+                <h5>Yearly Sales Peak</h5>
+                <p class="text-muted">Total Gross Income: $142,850</p>
+                <div class="progress" style="height: 10px;">
+                  <div class="progress-bar" role="progressbar" style="width: 72%; background-color: var(--gold);" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div style="background: #f3f4f6; border: 1px solid rgba(0,0,0,0.05); padding: 1.5rem; border-radius: var(--radius-md);">
+                <h5>Conversion Rate Target</h5>
+                <p class="text-muted">Current Progress: 3.9% of 5% goal</p>
+                <div class="progress" style="height: 10px;">
+                  <div class="progress-bar bg-dark" role="progressbar" style="width: 78%;" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SETTING PANEL ===== -->
+      <div id="panel-setting" class="tab-panel d-none">
+        <div class="dash-card">
+          <div class="mb-4 pb-2 border-bottom">
+            <h3 class="dash-title" style="margin:0; border:none; padding:0;"><i class="fas fa-cog me-2" style="color: var(--gold);"></i> Account Profile Settings</h3>
+          </div>
+          <form style="max-width: 500px;" id="settingForm">
+            <div class="mb-3">
+              <label class="form-label" style="font-size:0.85rem; font-weight:600;">Email Address</label>
+              <input type="email" class="form-control" id="settingsEmail" readonly style="background:#f3f4f6;" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label" style="font-size:0.85rem; font-weight:600;">Display Name</label>
+              <input type="text" class="form-control" id="settingsName" required oninput="this.value=this.value.replace(/[0-9]/g,'')" />
+            </div>
+            <div class="mb-4">
+              <label class="form-label" style="font-size:0.85rem; font-weight:600;">Password</label>
+              <input type="password" class="form-control" placeholder="Enter new password" />
+            </div>
+            <button type="submit" class="btn btn-outline-dark">Save Settings</button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const email = localStorage.getItem('lumisUserEmail');
+      const role = localStorage.getItem('lumisUserRole');
+
+      // Routing lock - redirect back to login if no session
+      if (!email || !role) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Display Email & Name settings
+      const userProfileName = document.getElementById('userProfileName');
+      const userProfileEmail = document.getElementById('userProfileEmail');
+      const avatarInitial = document.getElementById('avatarInitial');
+      
+      const userProfileRole = document.getElementById('userProfileRole');
+      if (userProfileRole) userProfileRole.textContent = role;
+
+      if (userProfileEmail) userProfileEmail.textContent = email;
+      
+      // Capitalize first part of email for display name
+      const namePart = email.split('@')[0];
+      const displayName = namePart.charAt(0).toUpperCase() + namePart.slice(1);
+      if (userProfileName) userProfileName.textContent = displayName;
+      if (avatarInitial) avatarInitial.textContent = displayName.charAt(0);
+
+      // Customize Metrics based on Role (Customer vs Admin)
+      const metric1Label = document.getElementById('metric1Label');
+      const metric1Value = document.getElementById('metric1Value');
+      const metric2Label = document.getElementById('metric2Label');
+      const metric2Value = document.getElementById('metric2Value');
+      const metric3Label = document.getElementById('metric3Label');
+      const metric3Value = document.getElementById('metric3Value');
+      const metric4Label = document.getElementById('metric4Label');
+      const metric4Value = document.getElementById('metric4Value');
+
+      if (role === 'admin') {
+        // Admin metrics representation
+        if (metric1Label) metric1Label.textContent = 'Store Revenue';
+        if (metric1Value) metric1Value.textContent = '$42,890';
+        
+        if (metric2Label) metric2Label.textContent = 'Operational Costs';
+        if (metric2Value) metric2Value.textContent = '$14,240';
+        
+        if (metric3Label) metric3Label.textContent = 'Total Orders';
+        if (metric3Value) metric3Value.textContent = '184';
+        
+        if (metric4Label) metric4Label.textContent = 'Pending Shipments';
+        if (metric4Value) metric4Value.textContent = '8';
+
+        // Admin dashboard texts
+        const dashTitle = document.getElementById('dashTitle');
+        if (dashTitle) dashTitle.textContent = 'Admin Dashboard';
+
+        const chartTitle = document.getElementById('chartTitle');
+        if (chartTitle) chartTitle.textContent = 'Revenue Overview';
+
+        const purchaseOverviewTitle = document.getElementById('purchaseOverviewTitle');
+        if (purchaseOverviewTitle) purchaseOverviewTitle.textContent = 'Revenue Breakdown';
+
+        const freqOrderedTitle = document.getElementById('freqOrderedTitle');
+        if (freqOrderedTitle) freqOrderedTitle.textContent = 'Top Products';
+
+        const vendorsTitle = document.getElementById('vendorsTitle');
+        if (vendorsTitle) vendorsTitle.textContent = 'Top Partners';
+
+        const dealsTitle = document.getElementById('dealsTitle');
+        if (dealsTitle) dealsTitle.textContent = 'Featured Collections';
+      }
+
+      // Logout operations
+      const logoutLink = document.getElementById('logoutLink');
+      if (logoutLink) {
+        logoutLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          localStorage.removeItem('lumisUserEmail');
+          localStorage.removeItem('lumisUserRole');
+          window.location.href = 'login.html';
+        });
+      }
+
+      // Sidebar Tab Switching
+      const menuItems = document.querySelectorAll('.sidebar-menu .menu-item');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      menuItems.forEach((item) => {
+        item.addEventListener('click', (e) => {
+          e.preventDefault();
+          
+          // Remove active state from all items
+          menuItems.forEach(mi => mi.classList.remove('active'));
+          // Add active state to clicked item
+          item.classList.add('active');
+
+          // Hide all panels
+          tabPanels.forEach(panel => panel.classList.add('d-none'));
+          
+          // Show selected panel
+          const label = item.textContent.trim().toLowerCase();
+          if (label.includes('dashboard')) {
+            document.getElementById('panel-dashboard').classList.remove('d-none');
+          } else if (label.includes('products')) {
+            document.getElementById('panel-products').classList.remove('d-none');
+          } else if (label.includes('customers')) {
+            document.getElementById('panel-customers').classList.remove('d-none');
+          } else if (label.includes('new orders')) {
+            document.getElementById('panel-orders').classList.remove('d-none');
+          } else if (label.includes('reports')) {
+            document.getElementById('panel-reports').classList.remove('d-none');
+          } else if (label.includes('setting')) {
+            document.getElementById('panel-setting').classList.remove('d-none');
+          }
+
+          // Close sidebar on mobile after clicking
+          const sidebar = document.getElementById('sidebar');
+          if (sidebar && sidebar.classList.contains('open')) {
+            sidebar.classList.remove('open');
+          }
+        });
+      });
+
+      // Settings Form values setup
+      const settingsEmail = document.getElementById('settingsEmail');
+      const settingsName = document.getElementById('settingsName');
+      if (settingsEmail) settingsEmail.value = email;
+      if (settingsName) settingsName.value = displayName;
+
+      const settingForm = document.getElementById('settingForm');
+      if (settingForm) {
+        settingForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          alert('Settings updated successfully!');
+        });
+      }
+
+      // Mobile Sidebar Toggle
+      const sidebarToggle = document.getElementById('sidebarToggle');
+      const sidebar = document.getElementById('sidebar');
+      if (sidebarToggle && sidebar) {
+        sidebarToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          sidebar.classList.toggle('open');
+        });
+        
+        document.addEventListener('click', (e) => {
+          if (!sidebar.contains(e.target) && sidebar.classList.contains('open')) {
+            sidebar.classList.remove('open');
+          }
+        });
+      }
+
+      // Redirect all interactive content elements to 404 (except sidebar and mobile nav toggle)
+      const mainContent = document.querySelector('.main-content');
+      if (mainContent) {
+        const clickables = mainContent.querySelectorAll('button, a, .vendor-action-btn, .top-btn');
+        clickables.forEach(el => {
+          if (el.id === 'sidebarToggle' || el.closest('#sidebarToggle')) return;
+          
+          el.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            window.location.href = '404.html';
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

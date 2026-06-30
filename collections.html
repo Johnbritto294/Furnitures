@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collections — STACKLY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-inner">
+      <div class="loader-icon"><i class="fas fa-couch"></i></div>
+      <div class="loader-logo">
+        <img src="logo_saffron_white.webp" alt="STACKLY" class="loader-logo-img" />
+      </div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar navbar-expand-lg lumis-nav fixed-top scrolled" id="mainNav">
+    <div class="container-fluid px-4 px-lg-5">
+      <a class="navbar-brand nav-brand" href="index.html" onclick="showLoader();return false;">
+        <img src="logo_saffron_white.webp" alt="STACKLY" class="brand-logo-img" />
+      </a>
+      <button class="navbar-toggler lumis-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation">
+        <span class="toggler-line"></span>
+        <span class="toggler-line"></span>
+        <span class="toggler-line"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="collections.html">Collections</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions d-flex align-items-center gap-3">
+          <div class="nav-icons-group d-flex gap-3">
+            <a href="#" class="nav-icon-btn" title="Search" id="searchToggle"><i class="fas fa-search"></i></a>
+            <a href="#" class="nav-icon-btn" title="Wishlist" id="wishlistToggle"><i class="far fa-heart"></i></a>
+            <a href="#" class="nav-icon-btn cart-btn" title="Cart" id="cartToggle"><i class="fas fa-shopping-bag"></i><span class="cart-badge">0</span></a>
+          </div>
+          <a href="login.html" class="btn btn-outline-lumis">Login</a>
+          <a href="signup.html" class="btn btn-lumis">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== COLLECTIONS HERO WITH BACKGROUND IMAGE ===== -->
+  <section class="hero-section subpage-hero d-flex align-items-center justify-content-center text-center" style="background-image: url('assets/images/photo-1616486338812-3dadae4b4ace.webp');">
+    <div class="container py-5">
+      <span class="section-eyebrow premium-fade-up" style="display: inline-block;">Catalog</span>
+      <h1 class="hero-headline premium-text-reveal" style="font-size: clamp(2.5rem, 5vw, 4.5rem); margin: 1rem 0;">
+        <span class="reveal-line"><span>Our Collections</span></span>
+      </h1>
+      <p class="hero-sub premium-fade-up mx-auto" style="max-width: 600px; color: rgba(255, 255, 255, 0.85); font-weight: 500; text-shadow: 0 2px 10px rgba(0,0,0,0.5);">Explore premium handcrafted furniture curated to bring harmony, luxury, and functionality to every room.</p>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORIES SECTION ===== -->
+  <section class="categories-section" id="collections">
+    <div class="container">
+      <div class="section-header text-center reveal-up">
+        <span class="section-eyebrow">Shop by Room</span>
+        <h2 class="section-title">Find Your Perfect Space</h2>
+      </div>
+      <div class="row g-4 mt-2">
+        <div class="col-6 col-lg-3 reveal-up delay-1">
+          <div class="cat-card" data-label="Living Room">
+            <div class="cat-img-wrap">
+              <picture>
+                <source srcset="assets/images/photo-1493663284031-b7e3aefcae8e.webp" type="image/webp" />
+                <img src="assets/images/photo-1493663284031-b7e3aefcae8e.webp" alt="Living Room" loading="lazy" />
+              </picture>
+            </div>
+            <div class="cat-info">
+              <h3>Living Room</h3>
+              <span>48 Pieces</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3 reveal-up delay-2">
+          <div class="cat-card" data-label="Bedroom">
+            <div class="cat-img-wrap">
+              <picture>
+                <source srcset="assets/images/photo-1616594039964-ae9021a400a0.webp" type="image/webp" />
+                <img src="assets/images/photo-1616594039964-ae9021a400a0.webp" alt="Bedroom" loading="lazy" />
+              </picture>
+            </div>
+            <div class="cat-info">
+              <h3>Bedroom</h3>
+              <span>63 Pieces</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3 reveal-up delay-3">
+          <div class="cat-card" data-label="Dining">
+            <div class="cat-img-wrap">
+              <picture>
+                <source srcset="assets/images/photo-1555041469-a586c61ea9bc.webp" type="image/webp" />
+                <img src="assets/images/photo-1555041469-a586c61ea9bc.webp" alt="Dining" loading="lazy" />
+              </picture>
+            </div>
+            <div class="cat-info">
+              <h3>Dining</h3>
+              <span>31 Pieces</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3 reveal-up delay-4">
+          <div class="cat-card" data-label="Office">
+            <div class="cat-img-wrap">
+              <picture>
+                <source srcset="assets/images/photo-1524758631624-e2822e304c36.webp" type="image/webp" />
+                <img src="assets/images/photo-1524758631624-e2822e304c36.webp" alt="Office" loading="lazy" />
+              </picture>
+            </div>
+            <div class="cat-info">
+              <h3>Office</h3>
+              <span>27 Pieces</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== THE ART OF STYLING ===== -->
+  <section class="styling-section" id="styling-guide">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal-left">
+          <span class="section-eyebrow">Style Guide</span>
+          <h2 class="section-title">The Art of Curated Living</h2>
+          <p class="about-text">Creating a premium home is about balancing forms, timber grains, and textiles. Our designers have compiled styling rules to help you mix and match collections with confidence.</p>
+          <div class="styling-tips mt-4">
+            <div class="tip-item">
+              <i class="fas fa-check-circle"></i>
+              <div>
+                <h5>Rule of Contrast</h5>
+                <p>Pair light wood profiles (like white ash or maple) with deep upholstery tones, or place our dark Smoked Oak tables against light boucle rugs to create high-end visual depth.</p>
+              </div>
+            </div>
+            <div class="tip-item mt-3">
+              <i class="fas fa-check-circle"></i>
+              <div>
+                <h5>Textural Balance</h5>
+                <p>Combine rigid surfaces (like Carrara marble coffee tables) with rich, soft textiles (like Belgian bouclé or wool cushions) to balance industrial lines with organic warmth.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal-right">
+          <div class="styling-img-wrap">
+            <picture>
+              <source srcset="assets/images/collections_styled_interior.webp" type="image/webp" />
+              <img src="assets/images/collections_styled_interior.webp" alt="Curated Living Space" loading="lazy" />
+            </picture>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTS SECTION ===== -->
+  <section class="products-section" id="products">
+    <div class="container">
+      <div class="section-header d-flex justify-content-between align-items-end reveal-up">
+        <div>
+          <span class="section-eyebrow">Curated Selection</span>
+          <h2 class="section-title">Featured Pieces</h2>
+        </div>
+      </div>
+      <div class="row g-4 mt-1">
+        <!-- Product 1 -->
+        <div class="col-12 col-sm-6 col-lg-3 reveal-up delay-1">
+          <div class="product-card">
+            <div class="product-img-wrap">
+              <picture>
+                <source srcset="assets/images/photo-1555041469-a586c61ea9bc.webp" type="image/webp" />
+                <img src="assets/images/photo-1555041469-a586c61ea9bc.webp" alt="Oslo Sofa" loading="lazy" />
+              </picture>
+              <div class="product-actions">
+                <button class="pact-btn" title="Wishlist"><i class="far fa-heart"></i></button>
+                <button class="pact-btn" title="Quick View"><i class="far fa-eye"></i></button>
+                <button class="pact-btn" title="Add to Cart"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+              <div class="product-tag">New</div>
+            </div>
+            <div class="product-info">
+              <p class="product-cat">Sofas</p>
+              <h4 class="product-name">Oslo Sectional</h4>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                <span>(128)</span>
+              </div>
+              <div class="product-price">
+                <span class="price-new">$3,450</span>
+                <span class="price-old">$4,200</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Product 2 -->
+        <div class="col-12 col-sm-6 col-lg-3 reveal-up delay-2">
+          <div class="product-card">
+            <div class="product-img-wrap">
+              <picture>
+                <source srcset="assets/images/photo-1567538096630-e0c55bd6374c.webp" type="image/webp" />
+                <img src="assets/images/photo-1567538096630-e0c55bd6374c.webp" alt="Arc Chair" loading="lazy" />
+              </picture>
+              <div class="product-actions">
+                <button class="pact-btn" title="Wishlist"><i class="far fa-heart"></i></button>
+                <button class="pact-btn" title="Quick View"><i class="far fa-eye"></i></button>
+                <button class="pact-btn" title="Add to Cart"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+              <div class="product-tag sale">Sale</div>
+            </div>
+            <div class="product-info">
+              <p class="product-cat">Chairs</p>
+              <h4 class="product-name">Arc Lounge Chair</h4>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <span>(94)</span>
+              </div>
+              <div class="product-price">
+                <span class="price-new">$1,290</span>
+                <span class="price-old">$1,800</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Product 3 -->
+        <div class="col-12 col-sm-6 col-lg-3 reveal-up delay-3">
+          <div class="product-card">
+            <div class="product-img-wrap">
+              <picture>
+                <source srcset="assets/images/photo-1586023492125-27b2c045efd7.webp" type="image/webp" />
+                <img src="assets/images/photo-1586023492125-27b2c045efd7.webp" alt="Marble Table" loading="lazy" />
+              </picture>
+              <div class="product-actions">
+                <button class="pact-btn" title="Wishlist"><i class="far fa-heart"></i></button>
+                <button class="pact-btn" title="Quick View"><i class="far fa-eye"></i></button>
+                <button class="pact-btn" title="Add to Cart"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+            </div>
+            <div class="product-info">
+              <p class="product-cat">Tables</p>
+              <h4 class="product-name">Marble Coffee Table</h4>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                <span>(57)</span>
+              </div>
+              <div class="product-price">
+                <span class="price-new">$2,100</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Product 4 -->
+        <div class="col-12 col-sm-6 col-lg-3 reveal-up delay-4">
+          <div class="product-card">
+            <div class="product-img-wrap">
+              <picture>
+                <source srcset="assets/images/photo-1616594039964-ae9021a400a0.webp" type="image/webp" />
+                <img src="assets/images/photo-1616594039964-ae9021a400a0.webp" alt="Bed Frame" loading="lazy" />
+              </picture>
+              <div class="product-actions">
+                <button class="pact-btn" title="Wishlist"><i class="far fa-heart"></i></button>
+                <button class="pact-btn" title="Quick View"><i class="far fa-eye"></i></button>
+                <button class="pact-btn" title="Add to Cart"><i class="fas fa-shopping-bag"></i></button>
+              </div>
+              <div class="product-tag">Featured</div>
+            </div>
+            <div class="product-info">
+              <p class="product-cat">Beds</p>
+              <h4 class="product-name">Serene Bed Frame</h4>
+              <div class="product-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <span>(211)</span>
+              </div>
+              <div class="product-price">
+                <span class="price-new">$4,750</span>
+                <span class="price-old">$5,900</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BESPOKE CUSTOMIZATION ===== -->
+  <section class="bespoke-section" id="customization">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 order-lg-2 reveal-right">
+          <span class="section-eyebrow">Bespoke Orders</span>
+          <h2 class="section-title">Bespoke Finishes Tailored For You</h2>
+          <p class="about-text">We believe your home should reflect your unique story. That is why almost every piece in our collections can be customized to match your architecture and preferences.</p>
+          <div class="bespoke-features mt-4">
+            <div class="feature-item">
+              <div class="feature-icon"><i class="fas fa-tree"></i></div>
+              <div>
+                <h5>Select Your Hardwoods</h5>
+                <p>Choose from sustainable Smoked Oak, Walnut, White Oak, or Maple options cured to last generations.</p>
+              </div>
+            </div>
+            <div class="feature-item mt-4">
+              <div class="feature-icon"><i class="fas fa-palette"></i></div>
+              <div>
+                <h5>Curated Upholstery</h5>
+                <p>Match your color palette with premium Italian aniline leathers or heavy hand-spun Belgian bouclé fabric swatches.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 order-lg-1 reveal-left">
+          <div class="bespoke-img-wrap">
+            <picture>
+              <source srcset="assets/images/collections_upholstery_options.webp" type="image/webp" />
+              <img src="assets/images/collections_upholstery_options.webp" alt="Material Swatches" loading="lazy" />
+            </picture>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CURATED JOURNAL READINGS ===== -->
+  <section class="curated-journal-section" id="curated-journal">
+    <div class="container">
+      <div class="section-header text-center reveal-up">
+        <span class="section-eyebrow">Design Insights</span>
+        <h2 class="section-title">From the Journal</h2>
+      </div>
+      <div class="row g-4 mt-3">
+        <!-- Card 1 -->
+        <div class="col-md-4 reveal-up delay-1">
+          <div class="journal-card">
+            <div class="journal-img-wrap">
+              <picture>
+                <source srcset="assets/images/blog_collection_materiality.webp" type="image/webp" />
+                <img src="assets/images/blog_collection_materiality.webp" alt="Materiality" loading="lazy" />
+              </picture>
+            </div>
+            <div class="journal-content mt-3">
+              <span class="journal-tag">Materials</span>
+              <h4 class="journal-title">The Philosophy of Materiality: Honest Textures</h4>
+              <p class="about-text">Explore the selection process behind Belgian Bouclé and Full-Grain Aniline Leather, and why tactile honesty dictates modern comfort.</p>
+              <a href="404.html" class="journal-read-btn">Read Entry <i class="fas fa-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="col-md-4 reveal-up delay-2">
+          <div class="journal-card">
+            <div class="journal-img-wrap">
+              <picture>
+                <source srcset="assets/images/blog_collection_lighting.webp" type="image/webp" />
+                <img src="assets/images/blog_collection_lighting.webp" alt="Lighting" loading="lazy" />
+              </picture>
+            </div>
+            <div class="journal-content mt-3">
+              <span class="journal-tag">Styling</span>
+              <h4 class="journal-title">Crafting Light: Ambient Furniture Placement</h4>
+              <p class="about-text">Learn how our interior architects coordinate furniture lines with shadows and natural sunshine to create calming interior sanctuaries.</p>
+              <a href="404.html" class="journal-read-btn">Read Entry <i class="fas fa-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="col-md-4 reveal-up delay-3">
+          <div class="journal-card">
+            <div class="journal-img-wrap">
+              <picture>
+                <source srcset="assets/images/blog_collection_joinery.webp" type="image/webp" />
+                <img src="assets/images/blog_collection_joinery.webp" alt="Joinery" loading="lazy" />
+              </picture>
+            </div>
+            <div class="journal-content mt-3">
+              <span class="journal-tag">Craft</span>
+              <h4 class="journal-title">Traditional Joinery vs Modern Fasteners</h4>
+              <p class="about-text">A look into Kyoto’s sashimono carpentry methods and how avoiding screws optimizes wood’s longevity and strength.</p>
+              <a href="404.html" class="journal-read-btn">Read Entry <i class="fas fa-arrow-right ms-1"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ARCHITECTURAL PAIRING ===== -->
+  <section class="pairing-section" id="pairings">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 order-lg-2 reveal-right">
+          <span class="section-eyebrow">Architectural Guide</span>
+          <h2 class="section-title">Pairing Furniture & Architecture</h2>
+          <p class="about-text">Furniture shouldn't compete with the space it occupies. We outline material suggestions to align with your home’s architectural style:</p>
+          <div class="pairing-rules mt-4">
+            <div class="pairing-item">
+              <div class="pairing-number">A</div>
+              <div>
+                <h5>Concrete & High Lofts</h5>
+                <p>For double-height lofts with industrial concrete floors and massive glass windows, choose White Oak and Light Bouclé textiles to soften the raw surfaces and reflect natural light.</p>
+              </div>
+            </div>
+            <div class="pairing-item mt-4">
+              <div class="pairing-number">B</div>
+              <div>
+                <h5>Mid-Century & Wood Paneling</h5>
+                <p>For spaces with warm timber panels or deep plaster walls, choose Smoked Oak, Walnut, and Tan Aniline Leather to emphasize rich grain textures and warm shadows.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 order-lg-1 reveal-left">
+          <div class="pairing-img-wrap">
+            <picture>
+              <source srcset="assets/images/collections_architecture_loft.webp" type="image/webp" />
+              <img src="assets/images/collections_architecture_loft.webp" alt="Loft Architecture" loading="lazy" />
+            </picture>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HERITAGE REFINISHING ===== -->
+  <section class="finishing-section" id="finishing">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal-left">
+          <span class="section-eyebrow">Atelier Finishes</span>
+          <h2 class="section-title">The Heritage Linseed Oil Rub</h2>
+          <p class="about-text">We avoid high-gloss synthetic varnishes and polyurethane sealants that trap moisture and mask timber textures. Instead, we utilize historical hand-rubbing methods.</p>
+          <p class="about-text">Our artisans apply multiple coats of organic linseed oils and natural tree resins, allowing each layer to cure for 48 hours. This hand-rubbed finish accentuates the wood grains, giving it a soft, tactile, satin-matte sheen that looks and feels natural.</p>
+        </div>
+        <div class="col-lg-6 reveal-right">
+          <div class="finishing-img-wrap">
+            <picture>
+              <source srcset="assets/images/collections_wood_finishing.webp" type="image/webp" />
+              <img src="assets/images/collections_wood_finishing.webp" alt="Wood Veneer Details" loading="lazy" />
+            </picture>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DRAWER OVERLAY ===== -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- ===== CART DRAWER ===== -->
+  <div class="drawer-panel" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>Shopping Cart</h3>
+      <button class="drawer-close" id="cartClose">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartBody">
+      <div class="drawer-empty">
+        <i class="fas fa-shopping-bag"></i>
+        <p>Your cart is empty</p>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <div class="drawer-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+      <a href="404.html" class="drawer-btn">Checkout</a>
+    </div>
+  </div>
+
+  <!-- ===== WISHLIST DRAWER ===== -->
+  <div class="drawer-panel" id="wishlistDrawer">
+    <div class="drawer-header">
+      <h3>Wishlist</h3>
+      <button class="drawer-close" id="wishlistClose">&times;</button>
+    </div>
+    <div class="drawer-body" id="wishlistBody">
+      <div class="drawer-empty">
+        <i class="far fa-heart"></i>
+        <p>Your wishlist is empty</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SEARCH OVERLAY ===== -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-overlay-panel">
+      <button class="search-close" id="searchClose">&times;</button>
+      <div class="search-inner">
+        <form id="searchForm" action="collections.html" method="GET">
+          <div class="search-field">
+            <i class="fas fa-search search-field-icon"></i>
+            <input type="text" name="search" class="search-input" id="searchInput" placeholder="Search furniture, categories, styles..." autocomplete="off" />
+          </div>
+        </form>
+        <p class="search-hint">Press Enter to search all products</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="lumis-footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <div class="footer-brand">
+              <a href="index.html"><img src="logo_saffron_white.webp" alt="STACKLY" class="footer-logo-img" /></a>
+            </div>
+            <p class="footer-tagline">Where craft meets comfort. Luxury furniture for the discerning home.</p>
+            <div class="footer-socials">
+              <a href="404.html"><i class="fab fa-instagram"></i></a>
+              <a href="404.html"><i class="fab fa-pinterest-p"></i></a>
+              <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+              <a href="404.html"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h5 class="footer-heading">Quick Links</h5>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="collections.html">Collections</a></li>
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h5 class="footer-heading">Company</h5>
+            <ul class="footer-links">
+              <li><a href="404.html">Shop All</a></li>
+              <li><a href="404.html">New Arrivals</a></li>
+              <li><a href="404.html">Offers</a></li>
+              <li><a href="404.html">Journal</a></li>
+              <li><a href="404.html">Careers</a></li>
+            </ul>
+          </div>
+          <div class="col-lg-4">
+            <h5 class="footer-heading">Newsletter</h5>
+            <p class="footer-newsletter-text">Get design inspiration and exclusive offers delivered to your inbox.</p>
+            <div class="footer-newsletter">
+              <form action="404.html" method="GET">
+                <input type="email" placeholder="Your email address" required pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.com$" oninput="this.setCustomValidity(''); if(this.value && !this.checkValidity()) this.setCustomValidity('Please enter a valid email address')" />
+                <button type="submit"><i class="fas fa-arrow-right"></i></button>
+              </form>
+            </div>
+            <div class="footer-trust">
+              <span><i class="fas fa-lock"></i> Secure</span>
+              <span><i class="fas fa-shipping-fast"></i> Free Shipping</span>
+              <span><i class="fas fa-undo"></i> 30-Day Returns</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <p>© 2025 STACKLY Furniture. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="404.html">Privacy</a>
+          <a href="404.html">Terms</a>
+          <a href="404.html">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function initSearchResults() {
+      const params = new URLSearchParams(window.location.search);
+      const query = params.get('search');
+      if (!query) return;
+
+      const heading = document.querySelector('.products-section .section-title');
+      if (heading) heading.textContent = 'Search Results';
+
+      const container = document.querySelector('.products-section .row');
+      if (!container) return;
+
+      const cards = container.querySelectorAll('.product-card');
+      let matchCount = 0;
+      const q = query.toLowerCase();
+
+      cards.forEach(card => {
+        const name = card.querySelector('.product-name');
+        const cat = card.querySelector('.product-cat');
+        const text = (name ? name.textContent : '') + ' ' + (cat ? cat.textContent : '');
+        if (text.toLowerCase().includes(q)) {
+          card.closest('.col-12, .col-sm-6, .col-lg-3').style.display = '';
+          matchCount++;
+        } else {
+          card.closest('.col-12, .col-sm-6, .col-lg-3').style.display = 'none';
+        }
+      });
+
+      const shelf = document.querySelector('.products-section .section-header');
+      if (shelf) {
+        const existing = shelf.querySelector('.search-summary');
+        if (!existing) {
+          const summary = document.createElement('p');
+          summary.className = 'search-summary';
+          summary.style.cssText = 'margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-muted);';
+          summary.textContent = matchCount + ' result' + (matchCount !== 1 ? 's' : '') + ' for "' + query + '"';
+          shelf.appendChild(summary);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
